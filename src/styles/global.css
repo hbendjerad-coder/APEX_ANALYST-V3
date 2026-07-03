@@ -1,0 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #070E1A;
+  color: #C8DCFF;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button { cursor: pointer; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0B1422; }
+::-webkit-scrollbar-thumb { background: #172236; border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.15; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.fadeUp   { animation: fadeUp 0.35s ease forwards; }
+.pulse    { animation: pulse 2s infinite; }
+.blink    { animation: blink 1.2s infinite; }
+
+/* Telegram safe area */
+.safe-top    { padding-top: env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ── RTL Support (Arabic) ──
+   When <html dir="rtl"> is set, the layout flips horizontally.
+   We rely on CSS logical properties (margin-inline-start, etc.)
+   wherever possible, but also use this block to fix a few
+   direction-sensitive rules.
+*/
+html[dir="rtl"] body {
+  font-family: 'Inter', 'Tajawal', 'Noto Sans Arabic', sans-serif;
+}
+
+/* RTL: ensure text inputs and form controls read right-to-left */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea {
+  text-align: right;
+  direction: rtl;
+}
+
+/* RTL: monospace price displays stay LTR (numbers are universal) */
+html[dir="rtl"] [data-numeric] {
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+/* RTL: prevent the chrome top bar from looking broken */
+html[dir="rtl"] .top-bar {
+  flex-direction: row-reverse;
+}
